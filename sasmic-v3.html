@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASMIC Neo | Interactive Smart School Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-palette="aurora"] {
+      --bg: #060913;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #f59e0b;
+      --glow: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-palette="daylight"] {
+      --bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #ea580c;
+      --glow: rgba(37, 99, 235, 0.18);
+    }
+
+    [data-palette="sunset"] {
+      --bg: #160c18;
+      --surface: rgba(34, 18, 38, 0.82);
+      --surface-solid: #221226;
+      --text: #fdf4ff;
+      --muted: #d8b4fe;
+      --border: rgba(216, 180, 254, 0.18);
+      --primary: #f43f5e;
+      --secondary: #fb923c;
+      --accent: #facc15;
+      --glow: rgba(244, 63, 94, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container { width: min(1220px, 92%); margin: 0 auto; }
+
+    /* Top Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .brand-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 0 22px var(--glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .cmd-btn kbd {
+      background: var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+
+    .theme-pills {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+
+    .theme-dot.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .btn-glow {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      box-shadow: 0 8px 26px var(--glow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px var(--glow);
+    }
+
+    .btn-glass {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-glass:hover { border-color: var(--primary); }
+
+    /* Hero with Particle Canvas */
+    .hero {
+      position: relative;
+      padding: 82px 0 90px;
+      overflow: hidden;
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .morph-word {
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+
+    /* Live Campus Pulse Card */
+    .pulse-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .pulse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .pulse-stat {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .pulse-stat strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .pulse-stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 78px 0; }
+
+    .sec-title {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .sec-title h2 {
+      font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .sec-title p { color: var(--muted); }
+
+    /* Interactive Virtual Tour Switcher */
+    .tour-shell {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tour-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tour-tab {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+
+    .tour-tab.active,
+    .tour-tab:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px var(--glow);
+      transform: translateX(4px);
+    }
+
+    .tour-stage {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tour-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    /* Interactive Timetable & Hall of Fame */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .glass-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .pill-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    /* Multi-Step Admission Wizard */
+    .wizard-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
+    }
+
+    .step-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .step-ind {
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .step-ind.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+
+    .wizard-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 180px;
+      padding: 0 22px 18px;
+    }
+
+    /* Command Palette Modal (Ctrl+K) */
+    .cmd-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+
+    .cmd-modal.open { display: flex; }
+
+    .cmd-box {
+      width: min(540px, 92%);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .cmd-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .cmd-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .cmd-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .cmd-item:hover { background: var(--surface); color: var(--primary); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner, .tour-shell, .split-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .form-row, .tour-specs { grid-template-columns: 1fr; }
+      .cmd-btn kbd { display: none; }
+      .wizard-box { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-orb">S</span>
+        <span class="brand-font">SASMIC <span style="font-size:0.78rem;color:var(--primary);font-weight:600;">NEO</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#tour">Virtual Tour</a></li>
+        <li><a href="#pulse">Daily Schedule</a></li>
+        <li><a href="#wizard">Apply Wizard</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button class="cmd-btn" id="openCmd" title="Quick Jump (Ctrl+K)">
+          🔍 Search <kbd>Ctrl K</kbd>
+        </button>
+        <div class="theme-pills" title="Switch Color Theme">
+          <button class="theme-dot active" data-set-theme="aurora" style="background:#0ea5e9;" aria-label="Aurora theme"></button>
+          <button class="theme-dot" data-set-theme="daylight" style="background:#f8fafc;border-color:#94a3b8;" aria-label="Daylight theme"></button>
+          <button class="theme-dot" data-set-theme="sunset" style="background:#f43f5e;" aria-label="Sunset theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero with Interactive Particle Canvas -->
+  <section class="hero" id="top">
+    <canvas id="particleCanvas"></canvas>
+    <div class="container hero-inner">
+      <div>
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          SASMIC Smart Campus • Admissions 2026–27 Live
+        </div>
+        <h1>
+          Empowering <br />
+          <span class="morph-word" id="morphWord">Future Innovators</span>
+        </h1>
+        <p>
+          Welcome to SASMIC — an interactive, technology-driven school where personalized mentorship, AI labs, sports, and values shape tomorrow’s leaders.
+        </p>
+        <div class="hero-btns">
+          <a href="#wizard" class="btn-glow">Start 3-Step Application →</a>
+          <a href="#tour" class="btn-glass">Launch Virtual Campus Tour</a>
+        </div>
+      </div>
+
+      <div class="pulse-card">
+        <div class="pulse-header">
+          <div>
+            <strong style="font-size:1.05rem;">SASMIC Live Campus Pulse</strong>
+            <div style="font-size:0.8rem;color:var(--muted);" id="liveClock">Loading local time...</div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10b981;">ACTIVE</span>
+        </div>
+        <div class="pulse-grid">
+          <div class="pulse-stat"><strong>1,850+</strong><span>Enrolled Learners</span></div>
+          <div class="pulse-stat"><strong>15 : 1</strong><span>Mentor Ratio</span></div>
+          <div class="pulse-stat"><strong>14</strong><span>Innovation &amp; Science Labs</span></div>
+          <div class="pulse-stat"><strong>100%</strong><span>Smart Classrooms</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Virtual Campus Tour -->
+  <section id="tour">
+    <div class="container">
+      <div class="sec-title">
+        <span class="sec-kicker">Interactive Explorer</span>
+        <h2>Virtual Campus Tour</h2>
+        <p>Click any zone below to inspect SASMIC’s facilities, capacity, and learning equipment.</p>
+      </div>
+
+      <div class="tour-shell">
+        <div class="tour-menu" id="tourMenu">
+          <button class="tour-tab active" data-zone="ai">
+            <strong>🤖 AI &amp; Robotics Makerspace</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">3D Printers, IoT Kits &amp; Python Workstations</div>
+          </button>
+          <button class="tour-tab" data-zone="class">
+            <strong>🖥️ Interactive Smart Classrooms</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">4K Touch Panels &amp; Ergonomic Pods</div>
+          </button>
+          <button class="tour-tab" data-zone="sports">
+            <strong>⚽ Olympic Sports &amp; Aquatics</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">FIFA Turf, All-Weather Pool &amp; Track</div>
+          </button>
+          <button class="tour-tab" data-zone="library">
+            <strong>📚 Digital Knowledge Hub</strong>
+            <div style="font-size:0.84rem;color:var(--muted);">22,000+ Books &amp; Quiet Study Zones</div>
+          </button>
+        </div>
+
+        <div class="tour-stage" id="tourStage">
+          <div>
+            <span class="sec-kicker" id="zoneBadge">ZONE 01 • STEM</span>
+            <h3 id="zoneTitle" style="font-size:1.9rem;margin-bottom:12px;">AI &amp; Robotics Makerspace</h3>
+            <p id="zoneDesc" style="color:var(--muted);font-size:1rem;">
+              Students design autonomous robots, program microcontrollers, and build real-world sustainability prototypes with dedicated STEM mentors.
+            </p>
+          </div>
+          <div class="tour-specs">
+            <div class="spec-box"><strong id="specCap" style="color:var(--primary);font-size:1.2rem;">40 Seats</strong><div style="font-size:0.78rem;color:var(--muted);">Lab Capacity</div></div>
+            <div class="spec-box"><strong id="specTech" style="color:var(--primary);font-size:1.2rem;">12 Kits</strong><div style="font-size:0.78rem;color:var(--muted);">3D &amp; Robotics</div></div>
+            <div class="spec-box"><strong id="specGrade" style="color:var(--primary);font-size:1.2rem;">Grades III–XII</strong><div style="font-size:0.78rem;color:var(--muted);">Access</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Timetable & Achievements -->
+  <section id="pulse">
+    <div class="container split-grid">
+      <div class="glass-panel">
+        <span class="sec-kicker">Daily Rhythm</span>
+        <h3 style="font-size:1.5rem;margin-bottom:14px;">Interactive Bell Schedule</h3>
+        <div class="pill-tabs" id="wingTabs">
+          <button class="pill-tab active" data-wing="primary">Primary</button>
+          <button class="pill-tab" data-wing="middle">Middle</button>
+          <button class="pill-tab" data-wing="senior">Senior</button>
+        </div>
+        <div class="schedule-list" id="scheduleList"></div>
+      </div>
+
+      <div class="glass-panel">
+        <span class="sec-kicker">Hall of Fame</span>
+        <h3 style="font-size:1.5rem;margin-bottom:14px;">Recent SASMIC Achievements</h3>
+        <div class="schedule-list">
+          <div class="schedule-row"><span>🏆 National Robotics Olympiad — Gold</span><strong style="color:var(--primary);">2026</strong></div>
+          <div class="schedule-row"><span>🎓 100% Board Pass &amp; 42 Merit Scholars</span><strong style="color:var(--primary);">2026</strong></div>
+          <div class="schedule-row"><span>⚽ State Inter-School Football Champions</span><strong style="color:var(--primary);">2025</strong></div>
+          <div class="schedule-row"><span>🌿 Green Eco-School Platinum Rating</span><strong style="color:var(--primary);">2025</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Step Admission Wizard -->
+  <section id="wizard">
+    <div class="container">
+      <div class="sec-title">
+        <span class="sec-kicker">Instant Enrollment</span>
+        <h2>3-Step Admission Wizard</h2>
+        <p>Complete your application in under a minute and receive an instant reference ID.</p>
+      </div>
+
+      <div class="wizard-box">
+        <div class="step-bar">
+          <div class="step-ind active" data-step-ind="1">1. Student Details</div>
+          <div class="step-ind" data-step-ind="2">2. Academic Wing</div>
+          <div class="step-ind" data-step-ind="3">3. Confirm &amp; Submit</div>
+        </div>
+
+        <form id="wizardForm">
+          <div class="wizard-step active" data-step="1">
+            <div class="form-row">
+              <div class="field"><label>Student Full Name *</label><input type="text" id="wStudent" required placeholder="e.g., Ananya Singh" /></div>
+              <div class="field"><label>Parent Name *</label><input type="text" id="wParent" required placeholder="e.g., Priya Singh" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Mobile Number *</label><input type="tel" id="wPhone" required placeholder="+91 98XXXXXXXX" /></div>
+              <div class="field"><label>Email *</label><input type="email" id="wEmail" required placeholder="parent@example.com" /></div>
+            </div>
+            <div class="wizard-nav">
+              <span></span>
+              <button type="button" class="btn-glow" onclick="goStep(2)">Next: Academic Wing →</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="2">
+            <div class="form-row">
+              <div class="field">
+                <label>Applying for Grade *</label>
+                <select id="wGrade">
+                  <option>Nursery / KG</option>
+                  <option>Primary (Grades I–V)</option>
+                  <option>Middle (Grades VI–VIII)</option>
+                  <option>Senior Secondary (Grades IX–XII)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Primary Interest</label>
+                <select id="wInterest">
+                  <option>STEM, AI &amp; Robotics</option>
+                  <option>Sports &amp; Athletics</option>
+                  <option>Performing &amp; Visual Arts</option>
+                  <option>Commerce &amp; Entrepreneurship</option>
+                </select>
+              </div>
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn-glass" onclick="goStep(1)">← Back</button>
+              <button type="button" class="btn-glow" onclick="goStep(3)">Review Application →</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="3">
+            <div id="reviewCard" style="padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.95rem;"></div>
+            <div class="wizard-nav">
+              <button type="button" class="btn-glass" onclick="goStep(2)">← Edit</button>
+              <button type="submit" class="btn-glow">Submit &amp; Get Application ID ✓</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="wizardSuccess" style="display:none;text-align:center;padding:20px 0;">
+          <div style="font-size:2.4rem;margin-bottom:8px;">🎉</div>
+          <h3 style="font-size:1.5rem;margin-bottom:8px;">Application Submitted!</h3>
+          <p style="color:var(--muted);margin-bottom:14px;">Your SASMIC Reference ID: <strong id="appIdOut" style="color:var(--primary);"></strong></p>
+          <button type="button" class="btn-glass" onclick="resetWizard()">Submit Another Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-title">
+        <span class="sec-kicker">Got Questions?</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">What is the student-teacher ratio at SASMIC? <span>+</span></button>
+          <div class="faq-a">SASMIC maintains an average 15:1 student-teacher ratio across all wings to ensure personalized mentoring.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Are merit scholarships available for new admissions? <span>+</span></button>
+          <div class="faq-a">Yes! Students can earn up to a 50% tuition waiver based on the SASMIC Talent Entrance Assessment and sports/STEM achievements.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Does the school provide GPS-tracked AC transport? <span>+</span></button>
+          <div class="faq-a">Yes, all SASMIC buses are air-conditioned, CCTV-monitored, and equipped with live parent GPS tracking.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="yrNow"></span> SASMIC Neo • Smart Campus • admissions@sasmicschool.edu
+    </div>
+  </footer>
+
+  <!-- Quick Command Modal (Ctrl+K) -->
+  <div class="cmd-modal" id="cmdModal">
+    <div class="cmd-box">
+      <input type="text" id="cmdInput" placeholder="Type to jump (e.g. Tour, Wizard, Schedule, FAQ)..." />
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('yrNow').textContent = new Date().getFullYear();
+
+    // 1. Live Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' • Campus Open';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Multi-Theme Switcher
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        document.documentElement.setAttribute('data-palette', dot.dataset.setTheme);
+      });
+    });
+
+    // 3. Morphing Hero Headline
+    const words = ['Future Innovators', 'Global Leaders', 'Creative Thinkers', 'Lifelong Learners'];
+    let wIdx = 0;
+    setInterval(() => {
+      wIdx = (wIdx + 1) % words.length;
+      document.getElementById('morphWord').textContent = words[wIdx];
+    }, 2800);
+
+    // 4. Lightweight Interactive Particle Canvas
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2 + 1
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const color = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#38bdf8';
+      ctx.fillStyle = color;
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = idx + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.12 * (1 - dist / 110);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 5. Virtual Tour Switcher
+    const zones = {
+      ai: { badge: 'ZONE 01 • STEM', title: 'AI & Robotics Makerspace', desc: 'Students design autonomous robots, program microcontrollers, and build real-world sustainability prototypes with dedicated STEM mentors.', cap: '40 Seats', tech: '12 Kits', grade: 'Grades III–XII' },
+      class: { badge: 'ZONE 02 • ACADEMICS', title: 'Interactive Smart Classrooms', desc: 'Acoustically treated, sunlit classrooms with 4K interactive boards, adaptive seating, and collaborative learning pods.', cap: '28 Seats', tech: '4K Panels', grade: 'All Grades' },
+      sports: { badge: 'ZONE 03 • ATHLETICS', title: 'Olympic Sports & Aquatics', desc: 'FIFA-grade artificial turf, temperature-controlled swimming pool, synthetic running track, and indoor badminton courts.', cap: '300+ Athletes', tech: 'Pro Turf', grade: 'All Grades' },
+      library: { badge: 'ZONE 04 • RESEARCH', title: 'Digital Knowledge Hub', desc: 'Over 22,000 print volumes, e-library tablets, quiet research carrels, and weekly storytelling & debate circles.', cap: '90 Readers', tech: '22k+ Books', grade: 'All Grades' }
+    };
+
+    document.querySelectorAll('.tour-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tour-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const z = zones[tab.dataset.zone];
+        document.getElementById('zoneBadge').textContent = z.badge;
+        document.getElementById('zoneTitle').textContent = z.title;
+        document.getElementById('zoneDesc').textContent = z.desc;
+        document.getElementById('specCap').textContent = z.cap;
+        document.getElementById('specTech').textContent = z.tech;
+        document.getElementById('specGrade').textContent = z.grade;
+      });
+    });
+
+    // 6. Timetable Switcher
+    const schedules = {
+      primary: [
+        ['08:00 AM – 08:30 AM', 'Morning Assembly & Mindfulness'],
+        ['08:30 AM – 10:30 AM', 'Literacy, Phonics & Numeracy'],
+        ['10:30 AM – 11:00 AM', 'Healthy Snack & Free Play'],
+        ['11:00 AM – 01:30 PM', 'Discovery Science, Art & Music']
+      ],
+      middle: [
+        ['08:00 AM – 09:45 AM', 'Mathematics & Integrated Science'],
+        ['09:45 AM – 11:30 AM', 'Coding, AI Lab & Languages'],
+        ['11:30 AM – 12:00 PM', 'Lunch & Club Huddle'],
+        ['12:00 PM – 02:30 PM', 'Humanities & Sports Academy']
+      ],
+      senior: [
+        ['08:00 AM – 10:15 AM', 'Core Stream Lectures (PCM/Comm/Hum)'],
+        ['10:15 AM – 12:15 PM', 'Practical Labs & Research'],
+        ['12:15 PM – 12:45 PM', 'Lunch Break'],
+        ['12:45 PM – 02:45 PM', 'Competitive Prep & Career Counseling']
+      ]
+    };
+
+    function renderSchedule(wing) {
+      document.getElementById('scheduleList').innerHTML = schedules[wing].map(([time, sub]) => `
+        <div class="schedule-row"><span>${sub}</span><strong style="color:var(--primary);font-size:0.82rem;">${time}</strong></div>
+      `).join('');
+    }
+    renderSchedule('primary');
+
+    document.querySelectorAll('.pill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSchedule(btn.dataset.wing);
+      });
+    });
+
+    // 7. 3-Step Admission Wizard
+    function goStep(step) {
+      if (step === 2) {
+        const s = document.getElementById('wStudent').value.trim();
+        const p = document.getElementById('wParent').value.trim();
+        const ph = document.getElementById('wPhone').value.trim();
+        const em = document.getElementById('wEmail').value.trim();
+        if (!s || !p || !ph || !em) {
+          alert('Please fill in all required student and parent details.');
+          return;
+        }
+      }
+      if (step === 3) {
+        document.getElementById('reviewCard').innerHTML = `
+          <strong>Student:</strong> ${document.getElementById('wStudent').value}<br/>
+          <strong>Parent:</strong> ${document.getElementById('wParent').value} (${document.getElementById('wPhone').value})<br/>
+          <strong>Grade:</strong> ${document.getElementById('wGrade').value}<br/>
+          <strong>Interest:</strong> ${document.getElementById('wInterest').value}
+        `;
+      }
+      document.querySelectorAll('.wizard-step').forEach(el => el.classList.remove('active'));
+      document.querySelector(`.wizard-step[data-step="${step}"]`).classList.add('active');
+      document.querySelectorAll('.step-ind').forEach(ind => {
+        ind.classList.toggle('active', Number(ind.dataset.stepInd) <= step);
+      });
+    }
+
+    document.getElementById('wizardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ref = 'SASMIC-2026-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('appIdOut').textContent = ref;
+      document.getElementById('wizardForm').style.display = 'none';
+      document.getElementById('wizardSuccess').style.display = 'block';
+    });
+
+    function resetWizard() {
+      document.getElementById('wizardForm').reset();
+      document.getElementById('wizardForm').style.display = 'block';
+      document.getElementById('wizardSuccess').style.display = 'none';
+      goStep(1);
+    }
+
+    // 8. FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+
+    // 9. Ctrl+K Quick Jump Palette
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdResults = document.getElementById('cmdResults');
+    const shortcuts = [
+      { label: 'Virtual Campus Tour', href: '#tour' },
+      { label: 'Daily Bell Schedule & Achievements', href: '#pulse' },
+      { label: '3-Step Admission Wizard', href: '#wizard' },
+      { label: 'Frequently Asked Questions', href: '#faq' },
+      { label: 'Back to Top', href: '#top' }
+    ];
+
+    function renderCmd(q = '') {
+      const items = shortcuts.filter(s => s.label.toLowerCase().includes(q.toLowerCase()));
+      cmdResults.innerHTML = items.map(i => `<a href="${i.href}" class="cmd-item"><span>${i.label}</span><span>↵</span></a>`).join('');
+      cmdResults.querySelectorAll('a').forEach(a => a.addEventListener('click', () => cmdModal.classList.remove('open')));
+    }
+
+    document.getElementById('openCmd').addEventListener('click', () => {
+      cmdModal.classList.add('open');
+      renderCmd();
+      cmdInput.focus();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal.classList.add('open');
+        renderCmd();
+        cmdInput.focus();
+      }
+      if (e.key === 'Escape') cmdModal.classList.remove('open');
+    });
+
+    cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+    cmdInput.addEventListener('input', () => renderCmd(cmdInput.value));
+  </script>
+</body>
+</html>

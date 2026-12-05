@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASMIC International | Next-Gen Learning &amp; Bento Campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f1efe7;
+      --ink: #14211b;
+      --muted: #526058;
+      --border: #e3dfd3;
+      --emerald: #065f46;
+      --emerald-bright: #10b981;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --coral: #e11d48;
+      --radius: 22px;
+      --shadow: 0 14px 36px rgba(20, 33, 27, 0.07);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body { overflow-x: hidden; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .wrap { width: min(1220px, 92%); margin: 0 auto; }
+
+    /* Floating Pill Navbar */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 12px;
+    }
+
+    .pill-nav {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-bright));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+
+    .nav-menu a:hover { color: var(--emerald); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(6, 95, 70, 0.25);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .mobile-sheet {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 27, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      padding: 20px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .mobile-sheet.open { display: flex; }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sheet-box a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .sheet-box a:hover { background: var(--surface-tint); }
+
+    /* Hero Bento Section */
+    .hero { padding: 48px 0 64px; }
+
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: linear-gradient(145deg, #064e3b, #065f46 58%, #0f766e);
+      color: #fff;
+      border-radius: 30px;
+      padding: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.25), transparent 70%);
+      right: -80px;
+      top: -80px;
+      pointer-events: none;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+
+    .hero-main h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero-main h1 em {
+      font-style: italic;
+      color: #fde68a;
+    }
+
+    .hero-main p {
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 50ch;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: #fbbf24;
+      color: #14211b;
+    }
+
+    .btn-gold:hover {
+      background: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .hero-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cd-box {
+      background: var(--surface-tint);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--emerald);
+      line-height: 1.1;
+    }
+
+    .cd-box span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    section { padding: 72px 0; }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    /* Bento Campus Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .bento-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--emerald);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-tint);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .bento-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .bento-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Club Explorer */
+    .club-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .club-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: all var(--transition);
+    }
+
+    .club-btn.active,
+    .club-btn:hover {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .club-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .club-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      width: fit-content;
+    }
+
+    /* Interactive Fee & Scholarship Calculator */
+    .calc-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .input-group select,
+    .input-group input[type="range"] {
+      width: 100%;
+    }
+
+    .input-group select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .calc-result {
+      background: linear-gradient(145deg, #14211b, #064e3b);
+      color: #fff;
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    .fee-big {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      color: #fde68a;
+      margin: 8px 0 14px;
+    }
+
+    /* Admission Quick Modal / Section */
+    .cta-banner {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .quick-form {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quick-form input,
+    .quick-form select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .quick-form input:focus,
+    .quick-form select:focus { border-color: var(--emerald); }
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 120;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 960px) {
+      .hero-bento,
+      .calc-shell,
+      .cta-banner { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+      .clubs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-menu, .nav-apply { display: none; }
+      .hamburger { display: grid; }
+      .hero-main { padding: 30px; }
+      .clubs-grid { grid-template-columns: 1fr; }
+      .calc-shell, .cta-banner { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-shell">
+    <nav class="pill-nav">
+      <a href="#top" class="logo">
+        <span class="logo-mark">S</span>
+        <span>SASMIC <span style="font-weight:500;color:var(--muted);font-size:0.85rem;">International</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#campus">Bento Campus</a></li>
+        <li><a href="#clubs">Clubs &amp; Labs</a></li>
+        <li><a href="#calculator">Fee Estimator</a></li>
+        <li><a href="#enroll">Enroll</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="#enroll" class="btn btn-emerald nav-apply">Apply 2026–27</a>
+        <button class="hamburger" id="openSheet" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu Sheet -->
+  <div class="mobile-sheet" id="mobileSheet">
+    <div class="sheet-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>SASMIC Navigation</strong>
+        <button id="closeSheet" style="font-size:1.2rem;">✕</button>
+      </div>
+      <a href="#campus" class="sheet-link">Bento Campus</a>
+      <a href="#clubs" class="sheet-link">Clubs &amp; Labs</a>
+      <a href="#calculator" class="sheet-link">Fee &amp; Scholarship Estimator</a>
+      <a href="#enroll" class="btn btn-emerald sheet-link">Apply 2026–27</a>
+    </div>
+  </div>
+
+  <!-- Hero Bento -->
+  <section class="hero" id="top">
+    <div class="wrap hero-bento">
+      <div class="hero-main">
+        <div>
+          <span class="badge-chip">✦ CBSE &amp; Global STEM Curriculum</span>
+          <h1>Where <em>Curiosity</em> Meets Purpose at SASMIC</h1>
+          <p>
+            An eco-smart, innovation-first school community nurturing confident thinkers, creators, and compassionate leaders from Kindergarten to Grade XII.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#enroll" class="btn btn-gold">Schedule Campus Tour →</a>
+          <a href="#calculator" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;">Estimate Tuition &amp; Aid</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="side-card">
+          <div>
+            <span class="kicker">Next Big Event</span>
+            <h3 style="font-size:1.25rem;">SASMIC Tech &amp; Innovation Fair</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Live student robotics, AI demos &amp; open campus tour.</p>
+          </div>
+          <div class="countdown-grid" id="countdown">
+            <div class="cd-box"><strong id="cdDays">12</strong><span>Days</span></div>
+            <div class="cd-box"><strong id="cdHours">08</strong><span>Hours</span></div>
+            <div class="cd-box"><strong id="cdMins">42</strong><span>Mins</span></div>
+            <div class="cd-box"><strong id="cdSecs">19</strong><span>Secs</span></div>
+          </div>
+        </div>
+
+        <div class="side-card" style="background:var(--gold-soft);border-color:#fde68a;">
+          <div>
+            <span class="kicker" style="color:#92400e;">Merit Scholarship</span>
+            <h3 style="font-size:1.25rem;color:#78350f;">Up to 50% Tuition Waiver</h3>
+            <p style="font-size:0.88rem;color:#92400e;">For academic, sports, and STEM olympiad achievers.</p>
+          </div>
+          <a href="#calculator" style="font-weight:800;color:#78350f;font-size:0.9rem;">Calculate your scholarship →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Campus Showcase -->
+  <section id="campus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Campus Architecture</span>
+          <h2>Spaces Built for Deep Learning</h2>
+        </div>
+        <p style="color:var(--muted);max-width:42ch;">Every corner of SASMIC is thoughtfully designed for collaboration, safety, and hands-on discovery.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-item span-7">
+          <div class="bento-icon">🤖</div>
+          <h3>AI, Robotics &amp; Design Thinking Studio</h3>
+          <p>Equipped with 3D printers, microcontroller kits, laser cutters, and mentored project labs where students build real prototypes every term.</p>
+        </div>
+        <div class="bento-item span-5">
+          <div class="bento-icon">🌿</div>
+          <h3>12-Acre Eco-Smart Campus</h3>
+          <p>Solar-powered classrooms, botanical gardens, rainwater harvesting, and organic dining halls.</p>
+        </div>
+        <div class="bento-item span-4">
+          <div class="bento-icon">🏊</div>
+          <h3>Olympic Sports Arena</h3>
+          <p>All-weather swimming pool, FIFA turf, tennis courts, and certified athletic coaching.</p>
+        </div>
+        <div class="bento-item span-4">
+          <div class="bento-icon">📖</div>
+          <h3>Open-Stack Discovery Library</h3>
+          <p>22,000+ books, digital archives, quiet study pods, and weekly author circles.</p>
+        </div>
+        <div class="bento-item span-4">
+          <div class="bento-icon">🎨</div>
+          <h3>Performing Arts Conservatory</h3>
+          <p>Soundproof music rooms, theatre stage, pottery studio, and annual cultural showcases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Clubs & Activities Explorer -->
+  <section id="clubs" style="background:var(--surface-tint);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Beyond Textbooks</span>
+          <h2>Student Clubs &amp; Societies</h2>
+        </div>
+        <div class="club-filters" id="clubFilters">
+          <button class="club-btn active" data-cat="all">All Clubs</button>
+          <button class="club-btn" data-cat="tech">Tech &amp; STEM</button>
+          <button class="club-btn" data-cat="arts">Arts &amp; Media</button>
+          <button class="club-btn" data-cat="sports">Sports</button>
+        </div>
+      </div>
+
+      <div class="clubs-grid" id="clubsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Tuition & Scholarship Calculator -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Transparent Planning</span>
+          <h2>Interactive Tuition &amp; Scholarship Estimator</h2>
+        </div>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-controls">
+          <div class="input-group">
+            <label for="wingSelect">Select Academic Wing</label>
+            <select id="wingSelect">
+              <option value="5500">Foundational (Nursery – KG)</option>
+              <option value="6800">Primary Wing (Grades I – V)</option>
+              <option value="7900">Middle School (Grades VI – VIII)</option>
+              <option value="9200">Senior Secondary (Grades IX – XII)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="transportSelect">School Transport</label>
+            <select id="transportSelect">
+              <option value="0">No Transport Needed</option>
+              <option value="1800">AC Bus — Within 8 km (+₹1,800/mo)</option>
+              <option value="2600">AC Bus — 8–18 km (+₹2,600/mo)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="scholarshipRange">Merit Scholarship Estimate: <strong id="scholLabel">10%</strong></label>
+            <input type="range" id="scholarshipRange" min="0" max="50" step="5" value="10" />
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <span style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.8;">Estimated Monthly Fee</span>
+          <div class="fee-big" id="feeOutput">₹6,120 / mo</div>
+          <p style="font-size:0.9rem;opacity:0.85;margin-bottom:18px;" id="feeBreakdown">
+            Includes tuition after scholarship &amp; selected transport option.
+          </p>
+          <a href="#enroll" class="btn btn-gold">Lock This Estimate &amp; Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Enrollment Banner -->
+  <section id="enroll">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <span class="kicker">Admissions 2026–27</span>
+          <h2 style="font-family:'Fraunces',serif;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:12px;">
+            Ready to Begin Your Child’s Journey at SASMIC?
+          </h2>
+          <p style="color:var(--muted);margin-bottom:18px;">
+            Fill out this 30-second inquiry and our admissions desk will share the prospectus, fee structure, and tour slots.
+          </p>
+          <div style="font-size:0.9rem;font-weight:600;color:var(--emerald);">
+            ✓ Same-day callback &nbsp;•&nbsp; ✓ Zero application fee for tours
+          </div>
+        </div>
+
+        <form class="quick-form" id="quickEnrollForm">
+          <input type="text" id="qParent" required placeholder="Parent Name" />
+          <input type="tel" id="qPhone" required placeholder="Mobile Number" />
+          <select id="qGrade" required>
+            <option value="">Select Grade</option>
+            <option>Nursery / KG</option>
+            <option>Grades I – V</option>
+            <option>Grades VI – VIII</option>
+            <option>Grades IX – XII</option>
+          </select>
+          <button type="submit" class="btn btn-emerald">Request Prospectus &amp; Callback</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="logo">
+        <span class="logo-mark">S</span>
+        <span>SASMIC International</span>
+      </div>
+      <div>SASMIC Knowledge Park, EduCity • admissions@sasmicschool.edu</div>
+      <div>© <span id="yr"></span> SASMIC</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Mobile Sheet
+    const sheet = document.getElementById('mobileSheet');
+    document.getElementById('openSheet').addEventListener('click', () => sheet.classList.add('open'));
+    document.getElementById('closeSheet').addEventListener('click', () => sheet.classList.remove('open'));
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.classList.remove('open'); });
+    document.querySelectorAll('.sheet-link').forEach(a => a.addEventListener('click', () => sheet.classList.remove('open')));
+
+    // Live Event Countdown (12 days from load)
+    const targetDate = Date.now() + 12 * 24 * 60 * 60 * 1000;
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Interactive Clubs Explorer
+    const clubs = [
+      { name: 'SASMIC Robotics Guild', cat: 'tech', schedule: 'Tue & Thu • 3:00 PM', desc: 'Build autonomous bots, drones, and Arduino sensor projects.' },
+      { name: 'Young Coders & AI Lab', cat: 'tech', schedule: 'Wed • 2:45 PM', desc: 'Python, web apps, and beginner machine learning challenges.' },
+      { name: 'Theatre & Debate Society', cat: 'arts', schedule: 'Fri • 3:00 PM', desc: 'Public speaking, Model UN, and annual stage productions.' },
+      { name: 'Digital Lens & Film Club', cat: 'arts', schedule: 'Sat • 10:00 AM', desc: 'Photography, short-film editing, and campus journalism.' },
+      { name: 'SASMIC Football Academy', cat: 'sports', schedule: 'Mon, Wed, Fri • 4:00 PM', desc: 'Professional turf training and inter-school tournaments.' },
+      { name: 'Aquatics & Athletics Squad', cat: 'sports', schedule: 'Tue & Sat • 7:00 AM', desc: 'Competitive swimming, track sprints, and endurance coaching.' }
+    ];
+
+    const clubsGrid = document.getElementById('clubsGrid');
+    function renderClubs(cat = 'all') {
+      const items = cat === 'all' ? clubs : clubs.filter(c => c.cat === cat);
+      clubsGrid.innerHTML = items.map(c => `
+        <article class="club-card">
+          <div>
+            <span class="club-tag">${c.cat}</span>
+            <h3 style="margin:12px 0 6px;font-size:1.15rem;">${c.name}</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">${c.desc}</p>
+          </div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--emerald);padding-top:10px;border-top:1px solid var(--border);">
+            🕒 ${c.schedule}
+          </div>
+        </article>
+      `).join('');
+    }
+    renderClubs();
+
+    document.querySelectorAll('.club-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.club-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderClubs(btn.dataset.cat);
+      });
+    });
+
+    // Interactive Fee & Scholarship Calculator
+    const wingSelect = document.getElementById('wingSelect');
+    const transportSelect = document.getElementById('transportSelect');
+    const scholarshipRange = document.getElementById('scholarshipRange');
+    const scholLabel = document.getElementById('scholLabel');
+    const feeOutput = document.getElementById('feeOutput');
+    const feeBreakdown = document.getElementById('feeBreakdown');
+
+    function calcFee() {
+      const base = +wingSelect.value;
+      const transport = +transportSelect.value;
+      const discPct = +scholarshipRange.value;
+      scholLabel.textContent = discPct + '%';
+      const discountedTuition = Math.round(base * (1 - discPct / 100));
+      const total = discountedTuition + transport;
+      feeOutput.textContent = `₹${total.toLocaleString('en-IN')} / mo`;
+      feeBreakdown.textContent = `Tuition: ₹${discountedTuition.toLocaleString('en-IN')} (${discPct}% scholarship) + Transport: ₹${transport.toLocaleString('en-IN')}`;
+    }
+
+    [wingSelect, transportSelect, scholarshipRange].forEach(el => el.addEventListener('input', calcFee));
+    calcFee();
+
+    // Form Toast
+    const toastBox = document.getElementById('toastBox');
+    document.getElementById('quickEnrollForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const parent = document.getElementById('qParent').value.trim();
+      const grade = document.getElementById('qGrade').value;
+      toastBox.textContent = `Thanks ${parent}! Prospectus for ${grade} will be shared shortly.`;
+      toastBox.classList.add('show');
+      setTimeout(() => toastBox.classList.remove('show'), 4000);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

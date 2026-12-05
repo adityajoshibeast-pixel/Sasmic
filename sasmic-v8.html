@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASMIC Gazette | Editorial Magazine Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --card: #fffdf8;
+      --ink: #121212;
+      --muted: #57534e;
+      --rule: #d6d0c4;
+      --vermilion: #dc2626;
+      --olive: #3f6212;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3, .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .wrap { width: min(1240px, 92%); margin: 0 auto; }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: 2px solid var(--ink);
+      padding: 18px 0;
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .mast-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mast-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .mast-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .edition-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ed-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .ed-btn.active, .ed-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Editorial Hero */
+    .ed-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-lead {
+      padding: 56px 40px 56px 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .issue-tag {
+      display: inline-block;
+      color: var(--vermilion);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-lead h1 {
+      font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+      line-height: 0.98;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead h1 em { color: var(--vermilion); }
+
+    .hero-lead p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 26px;
+    }
+
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-ink:hover { background: var(--vermilion); }
+
+    .hero-sidebar {
+      padding: 40px 0 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .dispatch-box {
+      background: var(--card);
+      border: 1px solid var(--ink);
+      padding: 24px;
+    }
+
+    /* Split Sticky Index + Dynamic Edition Reader */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 44px;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .sticky-index {
+      position: sticky;
+      top: 110px;
+      border-top: 2px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .index-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .index-list a {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .index-list a:hover { color: var(--vermilion); }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+
+    .bookmark-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+    }
+
+    .bookmark-btn.saved {
+      background: var(--vermilion);
+      color: #fff;
+      border-color: var(--vermilion);
+    }
+
+    /* Almanac Table */
+    .almanac {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .almanac-row {
+      display: grid;
+      grid-template-columns: 140px 1.2fr 1fr 120px;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+
+    .almanac-row:first-child {
+      border-top: 2px solid var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Inquiry Strip */
+    .inquiry-strip {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .ed-form {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .ed-form input, .ed-form select {
+      padding: 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .ed-form input:focus, .ed-form select:focus { border-color: var(--ink); }
+
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.84rem;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 120;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 960px) {
+      .ed-hero, .split-editorial, .inquiry-strip { grid-template-columns: 1fr; }
+      .hero-lead { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); }
+      .hero-sidebar { padding-left: 0; }
+      .sticky-index { position: static; }
+      .article-grid { grid-template-columns: 1fr; }
+      .almanac-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-top">
+      <div>
+        <div class="mast-title">THE SASMIC GAZETTE</div>
+        <div class="mast-meta">Vol. XII • Academic Almanac &amp; School Chronicle • Est. Excellence</div>
+      </div>
+      <div class="edition-tabs" id="editionTabs">
+        <button class="ed-btn active" data-ed="all">All Dispatches</button>
+        <button class="ed-btn" data-ed="academics">Academics</button>
+        <button class="ed-btn" data-ed="stem">STEM &amp; AI</button>
+        <button class="ed-btn" data-ed="campus">Campus Life</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="ed-hero">
+      <div class="hero-lead">
+        <span class="issue-tag">Featured Cover Story • Session 2026–27</span>
+        <h1>Where <em>Thoughtful</em> Education Meets Modern Inquiry</h1>
+        <p>
+          Inside SASMIC’s 12-acre eco-smart campus, students learn beyond textbooks through Socratic seminars, AI makerspaces, athletics, and performing arts.
+        </p>
+        <a href="#admissions" class="btn-ink">Request 2026–27 Prospectus →</a>
+      </div>
+
+      <aside class="hero-sidebar">
+        <div class="dispatch-box">
+          <div class="mono" style="font-size:0.75rem;color:var(--vermilion);margin-bottom:6px;">BY THE NUMBERS</div>
+          <h3 style="font-size:1.7rem;margin-bottom:8px;">15:1 Mentorship Ratio</h3>
+          <p style="font-size:0.9rem;color:var(--muted);">1,850+ scholars guided by 125+ dedicated educators with a 99% board distinction record.</p>
+        </div>
+        <div class="dispatch-box" style="background:#121212;color:#f6f3ec;">
+          <div class="mono" style="font-size:0.75rem;color:#fca5a5;margin-bottom:6px;">SAVED READING LIST</div>
+          <div id="savedCount" style="font-size:1.25rem;font-family:'Instrument Serif',serif;">0 Articles Bookmarked</div>
+          <div style="font-size:0.82rem;color:#d6d0c4;margin-top:4px;">Click “Save” on any dispatch below to curate your SASMIC reading list.</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Sticky Index + Filterable Magazine Dispatches -->
+    <section class="split-editorial" id="dispatches">
+      <aside class="sticky-index">
+        <div class="mono" style="font-size:0.76rem;color:var(--muted);">SECTION INDEX</div>
+        <h2 style="font-size:2rem;margin-top:4px;">Inside This Issue</h2>
+        <ul class="index-list">
+          <li><a href="#dispatches"><span>01. Editorial Dispatches</span><span class="mono">→</span></a></li>
+          <li><a href="#almanac"><span>02. Academic Calendar</span><span class="mono">→</span></a></li>
+          <li><a href="#admissions"><span>03. Admissions Desk</span><span class="mono">→</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="article-grid" id="articleGrid"></div>
+    </section>
+
+    <!-- Almanac Table -->
+    <section class="almanac" id="almanac">
+      <div class="mono" style="font-size:0.78rem;color:var(--vermilion);margin-bottom:6px;">CALENDAR &amp; MILESTONES</div>
+      <h2 style="font-size:2.4rem;margin-bottom:24px;">SASMIC 2026–27 Almanac</h2>
+      <div>
+        <div class="almanac-row"><span>Date</span><span>Event / Circular</span><span>Wing</span><span>Status</span></div>
+        <div class="almanac-row"><span class="mono">DEC 18</span><strong>Annual Science &amp; Robotics Expo</strong><span>Grades VI–XII</span><span class="mono" style="color:var(--olive);">OPEN</span></div>
+        <div class="almanac-row"><span class="mono">DEC 22</span><strong>Inter-School Athletics Championship</strong><span>All Wings</span><span class="mono" style="color:var(--olive);">UPCOMING</span></div>
+        <div class="almanac-row"><span class="mono">JAN 15</span><strong>SASMIC Merit Scholarship Test</strong><span>Grades VI–XI</span><span class="mono" style="color:var(--vermilion);">REGISTER</span></div>
+        <div class="almanac-row"><span class="mono">FEB 02</span><strong>Utsav — Annual Cultural Festival</strong><span>Campus Wide</span><span class="mono" style="color:var(--olive);">SCHEDULED</span></div>
+      </div>
+    </section>
+
+    <!-- Admissions Inquiry -->
+    <section class="inquiry-strip" id="admissions">
+      <div>
+        <span class="issue-tag">Admissions Office</span>
+        <h2 style="font-size:2.6rem;line-height:1.05;margin-bottom:14px;">Schedule a Private Campus Walk</h2>
+        <p style="color:var(--muted);">Visit SASMIC Knowledge Park to meet our Principal, inspect the AI labs, and pick up your printed school almanac.</p>
+      </div>
+      <form class="ed-form" id="edForm">
+        <input type="text" id="eParent" required placeholder="Parent / Guardian Name *" />
+        <input type="tel" id="ePhone" required placeholder="Mobile Number *" />
+        <select id="eGrade" required>
+          <option value="">Applying For Grade *</option>
+          <option>Nursery / KG</option>
+          <option>Primary (I–V)</option>
+          <option>Middle (VI–VIII)</option>
+          <option>Senior Secondary (IX–XII)</option>
+        </select>
+        <button type="submit" class="btn-ink" style="justify-content:center;">Submit Inquiry →</button>
+      </form>
+    </section>
+
+    <footer>
+      <span>© <span id="yr8"></span> THE SASMIC GAZETTE</span>
+      <span>SASMIC KNOWLEDGE PARK • ADMISSIONS@SASMICSCHOOL.EDU</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast8"></div>
+
+  <script>
+    document.getElementById('yr8').textContent = new Date().getFullYear();
+
+    const articles = [
+      { id: 1, cat: 'stem', tag: 'STEM & AI', title: 'Inside the Grade VI–XII Robotics & Drone Arena', body: 'Students build autonomous rovers, experiment with 3D-printed chassis, and program sensors using Python and Arduino.' },
+      { id: 2, cat: 'academics', tag: 'ACADEMICS', title: 'Why Socratic Seminars Replace Rote Learning', body: 'Small 15:1 seminar circles encourage questioning, critical writing, and real-world debate across Humanities and Science.' },
+      { id: 3, cat: 'campus', tag: 'CAMPUS LIFE', title: '12 Acres of Solar-Powered Green Learning', body: 'Rainwater harvesting, botanical gardens, and sunlit ventilated classrooms create a calm, eco-conscious environment.' },
+      { id: 4, cat: 'academics', tag: 'ACADEMICS', title: 'Senior Secondary Streams & Global Counseling', body: 'Dedicated PCM, PCB, Commerce, and Liberal Arts tracks paired with one-on-one university mentorship.' },
+      { id: 5, cat: 'campus', tag: 'CAMPUS LIFE', title: 'Olympic Turf, Aquatics & Performing Arts', body: 'Daily athletic coaching and our 600-seat acoustic theatre help every child discover confidence beyond exams.' },
+      { id: 6, cat: 'stem', tag: 'STEM & AI', title: 'Young Coders Win National Innovation Gold', body: 'SASMIC’s student team built an AI-assisted water conservation prototype recognized at the National STEM Olympiad.' }
+    ];
+
+    const savedIds = new Set();
+    let activeEd = 'all';
+    const grid = document.getElementById('articleGrid');
+
+    function renderArticles() {
+      const list = activeEd === 'all' ? articles : articles.filter(a => a.cat === activeEd);
+      grid.innerHTML = list.map(a => `
+        <article class="article-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="mono" style="font-size:0.74rem;color:var(--vermilion);font-weight:600;">${a.tag}</span>
+              <button class="bookmark-btn ${savedIds.has(a.id) ? 'saved' : ''}" onclick="toggleSave(${a.id})">
+                ${savedIds.has(a.id) ? '✓ SAVED' : '+ SAVE'}
+              </button>
+            </div>
+            <h3 style="font-size:1.6rem;line-height:1.15;margin-bottom:10px;">${a.title}</h3>
+            <p style="font-size:0.93rem;color:var(--muted);">${a.body}</p>
+          </div>
+          <div class="mono" style="font-size:0.74rem;color:var(--muted);padding-top:10px;border-top:1px solid var(--rule);">
+            SASMIC DISPATCH #0${a.id}
+          </div>
+        </article>
+      `).join('');
+      document.getElementById('savedCount').textContent = `${savedIds.size} Article${savedIds.size === 1 ? '' : 's'} Bookmarked`;
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      renderArticles();
+    }
+
+    document.querySelectorAll('.ed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeEd = btn.dataset.ed;
+        renderArticles();
+      });
+    });
+
+    renderArticles();
+
+    const toast8 = document.getElementById('toast8');
+    document.getElementById('edForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast8.textContent = `PROSPECTUS REQUESTED FOR ${document.getElementById('eParent').value.toUpperCase()}`;
+      toast8.classList.add('show');
+      setTimeout(() => toast8.classList.remove('show'), 4000);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

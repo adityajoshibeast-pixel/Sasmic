@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Launcher</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 40px 18px;
+      display: grid; place-items: center;
+      background: #f3f5f9; color: #172033;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .launcher {
+      width: min(760px, 100%); padding: 28px;
+      background: #fff; border: 1px solid #e3e8f0;
+      border-radius: 20px; box-shadow: 0 12px 35px #17203310;
+    }
+    h1 { margin: 0 0 8px; font-size: 27px; text-align: center; }
+    p { margin: 0 0 25px; color: #748096; text-align: center; font-size: 14px; }
+    .buttons {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .launch-btn {
+      min-height: 58px; padding: 14px 18px;
+      border: 0; border-radius: 12px;
+      background: #3157d5; color: #fff;
+      font-size: 15px; font-weight: 650; cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    .launch-btn:hover { background: #2444ad; transform: translateY(-2px); }
+    .launch-btn:active { transform: translateY(0); }
+    @media (max-width: 480px) {
+      .launcher { padding: 20px; }
+      .buttons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="launcher">
+    <h1>Project Launcher</h1>
+    <p>Select a button to open its assigned project.</p>
+
+    <div class="buttons">
+      <button class="launch-btn" onclick="openProject(0)">Project 1</button>
+      <button class="launch-btn" onclick="openProject(1)">Project 2</button>
+      <button class="launch-btn" onclick="openProject(2)">Project 3</button>
+      <button class="launch-btn" onclick="openProject(3)">Project 4</button>
+      <button class="launch-btn" onclick="openProject(4)">Project 5</button>
+      <button class="launch-btn" onclick="openProject(5)">Project 6</button>
+      <button class="launch-btn" onclick="openProject(6)">Project 7</button>
+      <button class="launch-btn" onclick="openProject(7)">Project 8</button>
+      <button class="launch-btn" onclick="openProject(8)">Project 9</button>
+      <button class="launch-btn" onclick="openProject(9)">Project 10</button>
+    </div>
+  </main>
+
+  <script>
+    const projectLocations = [
+      "./index.html",
+      "./sasmic-v2.html",
+      "./sasmic-v3.html",
+      "./sasmic-v4.html",
+      "./sasmic-v5.html",
+      "./sasmic-v6.html",
+      "./sasmic-v7.html",
+      "./sasmic-v8.html",
+      "./sasmic-v9.html",
+      "./sasmic-v10.html"
+    ];
+
+    function openProject(index) {
+      const location = projectLocations[index];
+      if (!location) {
+        alert("Please add a file location for this button in the code.");
+        return;
+      }
+      window.open(new URL(location, window.location.href).href, "_blank");
+    }
+  </script>
+</body>
+</html>
